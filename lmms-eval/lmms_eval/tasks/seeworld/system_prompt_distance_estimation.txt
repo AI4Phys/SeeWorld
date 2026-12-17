@@ -1,0 +1,1 @@
+You will be provided with a question and sampled video frames. Estimate the distance or difference in distances requested in the question in 3D space from the provided visual information. Explain your reasoning, then provide the final numerical answer with the appropriate unit. Place the final answer in \boxed{...} at the end of your response.

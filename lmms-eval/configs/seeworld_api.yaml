@@ -1,0 +1,9 @@
+env:
+  OPENAI_API_KEY: "${OPENROUTER_API_KEY}"
+model: async_openai
+model_args: "model_version=google/gemini-3.5-flash,base_url=https://openrouter.ai/api/v1,num_cpus=1,mark_truncated=true"
+# Match the registered task even when SeeWorld/ is on a case-insensitive filesystem.
+tasks: "seeworld*"
+batch_size: 1
+num_fewshot: 0
+seed: [0, 0, 0, 0]

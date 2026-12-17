@@ -1,0 +1,23 @@
+task: seeworld
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: SeeWorld/data/L1.jsonl
+test_split: test
+process_docs: !function utils.process_docs
+output_type: generate_until
+doc_to_messages: !function utils.doc_to_messages
+doc_to_text: !function utils.doc_to_text
+doc_to_visual: !function utils.doc_to_visual
+doc_to_target: !function utils.doc_to_target
+process_results: !function utils.process_results
+generation_kwargs:
+  max_new_tokens: 32768
+  temperature: 0
+  top_p: 1.0
+  do_sample: false
+metric_list:
+  - {metric: overall, aggregation: mean, higher_is_better: true}
+  - {metric: l1, aggregation: !function utils.level_accuracy, higher_is_better: true}
+  - {metric: l2, aggregation: !function utils.level_accuracy, higher_is_better: true}
+  - {metric: l3, aggregation: !function utils.level_accuracy, higher_is_better: true}

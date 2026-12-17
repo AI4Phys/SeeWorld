@@ -1,0 +1,7 @@
+model: vllm
+model_args: "model=Qwen/Qwen3-VL-8B-Instruct,dtype=bfloat16,max_model_len=49152,seed=0,mark_truncated=true,disable_log_stats=true"
+# Match the registered task even when SeeWorld/ is on a case-insensitive filesystem.
+tasks: "seeworld*"
+batch_size: 1
+num_fewshot: 0
+seed: [0, 0, 0, 0]
